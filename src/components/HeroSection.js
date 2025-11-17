@@ -1,11 +1,12 @@
 import React from "react";
+import Marquee from "react-fast-marquee";
 
 /**
  * Props:
  *  - titleLines?: string[]           // each becomes a line
  *  - subtitle?: string
  *  - ctas?: Array<{ label: string; href?: string; variant?: "solid"|"outline" }>
- *  - logos?: string[]                // public/ image paths
+ *  - logos?: Array<{ src: string; width?: string|number }> // public/ image paths and optional width
  *  - bgImage?: string                // public/ image path
  *  - brandLine?: string              // e.g. "DEV SHILPEE ARCHITECTS by Smriti Richa"
  */
@@ -44,7 +45,7 @@ export default function HeroSection({
           />
         </>
       )}
-      <main className="relative z-10 w-full max-w-7xl mx-auto px-2 md:px-8 pt-12 md:pt-36 lg:pt-44 pb-8 flex flex-col items-center md:items-start text-white">
+      <main className="relative z-10 w-full max-w-7xl mx-auto px-2 md:px-8 pt-12 md:pt-36 lg:pt-32 pb-8 flex flex-col items-center md:items-start text-white">
         {/* Title */}
         {hasTitle && (
           <h1 className="text-3xl sm:text-4xl md:text-7xl font-medium leading-tight mt-20">
@@ -122,17 +123,20 @@ export default function HeroSection({
           </div>
         )}
 
-        {/* Logos */}
+        {/* Logos Marquee */}
         {hasLogos && (
-          <div className="w-full md:w-2/3 mt-8 lg:mt-20 flex justify-between ">
-            {logos.map((l, idx) => (
-              <img
-                key={idx}
-                src={l}
-                alt={`logo-${idx}`}
-                className=" w-12 md:w-32 opacity-90"
-              />
-            ))}
+          <div className="w-full md:w-3/4 mt-8 lg:mt-20">
+            <Marquee gradient={false} speed={40} pauseOnHover={true}>
+              {logos.map((logo, idx) => (
+                <img
+                  key={idx}
+                  src={logo.src}
+                  alt={`logo-${idx}`}
+                  style={{ width: logo.width || 80, marginRight: 48 }}
+                  className="inline-block opacity-90"
+                />
+              ))}
+            </Marquee>
           </div>
         )}
       </main>

@@ -5,7 +5,8 @@ export default function ServicesShowcase() {
   const services = [
     { img: "/assets/services/interior.png", title: "Interior Design" },
     { img: "/assets/services/architecture.png", title: "Architecture" },
-    { img: "/assets/services/furniture.png", title: "Furniture Design" },
+    { img: "/assets/services/furni.png", title: "Furniture Design" },
+    { img: "/assets/services/Landscape.png", title: "Landscape Design" },
   ];
 
   const marqueeItems = [
@@ -23,7 +24,7 @@ export default function ServicesShowcase() {
         {/* Eyebrow */}
         <div className="mb-4 flex items-center gap-3">
           <span className="h-[2px] w-12 bg-[#C7A57B]" />
-          <p className="text-xs tracking-[0.18em] font-semibold text-[#9F8563] uppercase">
+          <p className="text-xs md:text-xl tracking-[0.18em] font-semibold text-[#9F8563] uppercase">
             Our Services
           </p>
         </div>
@@ -39,21 +40,21 @@ export default function ServicesShowcase() {
         </h2>
 
         {/* Cards */}
-        <div className="mt-8 lg:mt-20 grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
+        <div className="flex items-center gap-4  my-5">
           {services.map((s, i) => (
             <article
               key={i}
-              className="relative overflow-hidden rounded-md md:rounded-xl bg-white"
+              className="relative overflow-hidden  bg-white"
             >
-              <div className="aspect-[12/11] w-full overflow-hidden">
+              <div className="lg:aspect-[6/11] w-full overflow-hidden">
                 <img
                   src={s.img}
                   alt={s.title}
-                  className="h-full w-full object-cover"
+                  className="h-56 lg:h-[40rem] w-full object-cover"
                 />
               </div>
-              <div className="pointer-events-none absolute left-4 bottom-4 md:left-6 md:bottom-5">
-                <h3 className="text-white text-base sm:text-lg md:text-xl font-semibold drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]">
+              <div className="pointer-events-none absolute left-1 bottom-4 md:left-6 md:bottom-5">
+                <h3 className="text-white text-xs sm:text-lg md:text-xl font-semibold drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]">
                   {s.title}
                 </h3>
               </div>

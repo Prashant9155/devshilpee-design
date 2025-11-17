@@ -31,7 +31,7 @@ export default function ProcessSection() {
   return (
     <section className="w-full bg-[#F6F1E9]">
       <div className="mx-auto max-w-7xl px-6 md:px-10 py-14 md:py-20">
-        <div className="flex md:flex-row flex-col justify-end gap-10  items-start">
+        <div className="flex md:flex-row flex-col justify-end gap-10  items-end">
           {/* LEFT: Heading + Steps */}
           <div className="md:w-3/5 w-full">
             {/* Eyebrow */}
@@ -81,7 +81,7 @@ export default function ProcessSection() {
             {/* Card */}
             <div className="relative rounded-md bg-white overflow-hidden shadow-[0_30px_60px_rgba(0,0,0,0.15)] ring-1 ring-black/5">
               <img
-                src="/assets/home/bg.png"
+                src="/assets/home/process.png"
                 alt="Living room"
                 className="w-full h-[280px] md:h-[560px] object-cover"
               />

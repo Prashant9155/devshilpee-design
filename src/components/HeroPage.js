@@ -17,21 +17,28 @@ export default function HeroPage() {
   const subtitle =
     "At Interior, we transform spaces with meticulous attention to detail and a touch of elegance.";
   const ctas = [
-    { label: "Explore Work", href: "#works", variant: "solid" },
-    { label: "About Smriti Richa", href: "#about", variant: "outline" },
+    { label: "Explore Work", href: "works", variant: "solid" },
+    { label: "About Smriti Richa", href: "about", variant: "outline" },
   ];
   const brandLine = "DEV SHILPEE ARCHITECTS by Smriti Richa";
   const logos = [
-    "/assets/home/logo.png",
-    "/assets/home/logo1.png",
-    "/assets/home/logo2.png",
-    "/assets/home/logo3.png",
-    "/assets/home/logo4.png",
+    { src: "/assets/home/logo.png", width: 96 },
+    { src: "/assets/home/logo1.png", width: 96 },
+    { src: "/assets/home/logo2.png", width: 96 },
+    { src: "/assets/home/logo3.png", width: 96 },
+    { src: "/assets/home/logo4.png", width: 96 },
+    { src: "/assets/home/logo5.png", width: 96 },
+    { src: "/assets/home/logo6.png", width: 96 },
   ];
 
   return (
-    <div>
-      <Navbar logo="/logo.png" />
+    <div className="relative">
+
+      <div className="fixed bottom-6 right-0 lg:top-[42rem] z-10 lg:right-4 flex-col items-center space-y-2">
+        {/* <img src="/assets/home/whtsapp.png" alt="whatsapp-connect" className="w-8 lg:w-12 shadow-xl cursor-pointer" /> */}
+        <img src="/assets/home/call.png" alt="call-connect" className="w-10 lg:w-16 cursor-pointer" />
+      </div>
+      <Navbar logo="/logo.png" borderClr = "#fff" />
       <HeroSection
         titleLines={title}
         subtitle={subtitle}
@@ -39,6 +46,7 @@ export default function HeroPage() {
         brandLine={brandLine}
         logos={logos}
         bgImage="/assets/home/bg.png"
+        
       />
       <VisionSection />
       <ProjectsInMotion />

@@ -11,14 +11,14 @@ import Marquee from "react-fast-marquee";
  * 
  */
 
-export default function ServicesMarquee({ items = [], speed = 40, pauseOnHover = true }) {
+export default function ServicesMarquee({ items = [], speed = 50, pauseOnHover = true }) {
   return (
     <div className="w-screen relative left-1/2 -translate-x-1/2 py-4 md:py-6">
       <Marquee gradient={false} speed={speed} pauseOnHover={pauseOnHover}>
         {items.map((m, idx) => (
           <div key={idx} className="mx-0 inline-flex">
             {/* LABEL segment (black pill, right edge squared to attach) */}
-            <div className="bg-black text-white px-4 md:px-8 h-10 md:h-11 inline-flex items-center rounded-full">
+            <div className="bg-black text-white px-4 md:px-12 h-10 md:h-11 inline-flex items-center rounded-full">
               <span className="text-sm md:text-base font-medium whitespace-nowrap">
                 {m.label}
               </span>

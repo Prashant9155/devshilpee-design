@@ -1,29 +1,23 @@
-import React, { useState, useEffect } from "react";
-import { NavLink, Link } from "react-router-dom";
+import React from "react";
+import { NavLink, Link, useNavigate, useLocation } from "react-router-dom";
 
 export default function Navbar({
-  menuItems = ["Home", "About Us", "Works", "Philosophy", "Journal"],
-  /** Separate logos for responsive needs */
+  menuItems = ["Home", "About Us", "Works", "Services", "Journal"],
   logoMobile = "/logo.png",
   logoDesktop = "/logo.png",
   logoAlt = "logo",
-
-  /** Center menu color (desktop & mobile list) */
   menuColor = "#ffffff",
-  menuColorMbl ="#ffffff",
+  menuColorMbl = "#ffffff",
   contactBg = "#f4ede2",
   contactTxt = "#444444",
-
-  /** Optional override for specific labels → paths */
+  borderClr = "#000000",
   routeMap = {
     Home: "/",
     "About Us": "/about",
-    Works: "/work",
-    Philosophy: "/philosophy",
+    Works: "/works",
     Journal: "/journal",
   },
-
-  /** Header backgrounds */
+  scrollTargets = { Services: "services" },
   scrolledBg = "bg-black/40 backdrop-blur-sm",
   defaultBg = "bg-transparent",
 }) {
@@ -31,14 +25,18 @@ export default function Navbar({
   const [scrolled, setScrolled] = React.useState(false);
 
   React.useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10);
+    const onScroll = () => setScrolled(window.scrollY > 4);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  // Helper to resolve a label → path
   const resolvePath = (label) => {
-    if (routeMap[label]) return routeMap[label];
+    if (routeMap && routeMap[label]) return routeMap[label];
     const slug = label.toLowerCase().replace(/\s+/g, "-");
     return `/${slug}`;
   };
@@ -46,25 +44,82 @@ export default function Navbar({
   const getLinkClass = ({ isActive }) =>
     `transition-opacity ${isActive ? "opacity-100" : "opacity-80"} hover:opacity-100`;
 
+  // Modified handleNavClick to ensure "services" scrolls on the home route
+  const handleNavClick = (e, label, to) => {
+    const targetId = scrollTargets?.[label];
+    // If there's no scroll target, default behaviour (navigation) allowed
+    if (!targetId) return;
+
+    // Prevent default navigation — we'll control it
+    e.preventDefault();
+
+    const tryScroll = () => {
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        return true;
+      }
+      return false;
+    };
+
+    // Define what counts as a "home" route — include routeMap['Home'] if provided
+    const homeRoute = routeMap?.Home || "/";
+    const homePaths = new Set([homeRoute, "/", "/home"]);
+
+    // If we're already on a home-like path, try to scroll immediately
+    if (homePaths.has(location.pathname)) {
+      if (tryScroll()) {
+        // scrolled successfully — nothing else to do
+        return;
+      }
+      // If element isn't mounted yet (rare on same page), poll briefly
+      let attempts = 0;
+      const interval = 100;
+      const maxAttempts = 30;
+      const timer = setInterval(() => {
+        attempts += 1;
+        if (tryScroll() || attempts >= maxAttempts) {
+          clearInterval(timer);
+        }
+      }, interval);
+      return;
+    }
+
+    // Not on home — navigate to homeRoute first (only if different), then poll & scroll
+    if (homeRoute && location.pathname !== homeRoute) {
+      navigate(homeRoute);
+    }
+
+    // Poll for the element after navigation/mount (allows React to mount the section)
+    let attempts = 0;
+    const interval = 100; // ms
+    const maxAttempts = 30; // ~3s
+    const timer = setInterval(() => {
+      attempts += 1;
+      if (tryScroll() || attempts >= maxAttempts) {
+        clearInterval(timer);
+      }
+    }, interval);
+  };
+
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 border-b-[0.25px] transition-colors duration-300 ${
+      style={{
+        borderBottom: `0.10px solid ${borderClr}`,
+      }}
+      className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
         scrolled ? scrolledBg : defaultBg
       }`}
     >
       <div className="max-w-7xl mx-auto">
-        {/* Top row */}
-        <nav className="flex items-center justify-between min-h-16 px-6 md:px-8">
-          {/* Logo (left) */}
+        <nav className="flex items-center justify-between min-h-16 px-6 md:px-8 py-2">
           <div className="flex items-center">
             <Link to="/" className="flex items-center gap-3">
-              {/* Mobile logo */}
               <img
                 src={logoMobile}
                 alt={logoAlt}
                 className="w-12 md:w-20 object-cover md:hidden"
               />
-              {/* Desktop logo */}
               <img
                 src={logoDesktop}
                 alt={logoAlt}
@@ -73,7 +128,6 @@ export default function Navbar({
             </Link>
           </div>
 
-          {/* Center menu (desktop) */}
           <div className="hidden md:flex md:gap-10 md:justify-center">
             {menuItems.map((item) => {
               const to = resolvePath(item);
@@ -83,6 +137,7 @@ export default function Navbar({
                   to={to}
                   className={getLinkClass}
                   style={{ color: menuColor }}
+                  onClick={(e) => handleNavClick(e, item, to)}
                 >
                   {item}
                 </NavLink>
@@ -90,7 +145,6 @@ export default function Navbar({
             })}
           </div>
 
-          {/* Contact + Hamburger */}
           <div className="flex items-center gap-[.2px]">
             <a
               href="/contact"
@@ -126,7 +180,6 @@ export default function Navbar({
           </div>
         </nav>
 
-        {/* Mobile dropdown INSIDE header so height expands */}
         <div
           className={`
             md:hidden overflow-hidden transition-[max-height] duration-300
@@ -143,7 +196,10 @@ export default function Navbar({
                       key={item}
                       to={to}
                       className="text-base"
-                      onClick={() => setMobileOpen(false)}
+                      onClick={(e) => {
+                        handleNavClick(e, item, to);
+                        setMobileOpen(false);
+                      }}
                       style={{ color: menuColorMbl }}
                     >
                       {item}
@@ -154,7 +210,6 @@ export default function Navbar({
             </div>
           </div>
         </div>
-        {/* End mobile dropdown */}
       </div>
     </header>
   );

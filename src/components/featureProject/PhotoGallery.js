@@ -29,8 +29,6 @@ const getIcon = (name) => {
 /* ---------- main component ---------- */
 export default function PhotoGallery({
   galleryData = [],
-  title = "Photo Gallery",
-  subtitle = "Visual Journey",
   initialSelectedIndex = 0,
 }) {
   // ✅ Fallback if galleryData is missing or empty
@@ -62,7 +60,7 @@ export default function PhotoGallery({
   };
 
   return (
-    <div className="relative z-10 p-4 lg:p-16 bg-white">
+    <div className="relative p-4 lg:p-16 bg-white">
       {/* Top Heading */}
       <div className="flex flex-col md:items-start items-center lg:mb-12">
         <div className="mb-6  flex items-center gap-3 ">
@@ -159,7 +157,7 @@ export default function PhotoGallery({
                   className="w-full h-48 lg:h-96 rounded shadow-md object-cover"
                 />
                 {activeImage?.label && (
-                  <span className="absolute bottom-2 left-2 bg-black/60 text-white px-2 py-1 text-sm rounded">
+                  <span className="absolute bottom-2 left-2 bg-white text-black px-5 py-1 text-sm rounded-full">
                     {activeImage.label}
                   </span>
                 )}
@@ -173,40 +171,50 @@ export default function PhotoGallery({
             {/* Arrows */}
             <button
               onClick={handlePrev}
-              className="absolute right-24 -bottom-4 -translate-y-1/2 bg-[#FFD1A0] hover:bg-white rounded-full p-2"
+              className="absolute right-24 -bottom-4 -translate-y-1/2 bg-[#fff] hover:bg-white rounded-full p-2"
               aria-label="Previous image"
             >
             <ArrowLeft />
             </button>
             <button
               onClick={handleNext}
-              className="absolute right-8 -bottom-4 -translate-y-1/2 bg-[#FFD1A0] hover:bg-white rounded-full p-2"
+              className="absolute right-8 -bottom-4 -translate-y-1/2 bg-[#fff] hover:bg-white rounded-full p-2"
               aria-label="Next image"
             >
             <ArrowRight />
             </button>
           </div>
 
-          {/* Thumbnails */}
-          <div className="w-full flex items-start justify-between gap-2">
+          {/* Thumbnails (small screens: horizontal scroll with 4 per view) */}
+          <div className="w-full">
             {images.length > 0 ? (
-              images.map((img, idx) => (
-                <img
-                  key={idx}
-                  src={img.url}
-                  alt={img.label || `thumb-${idx}`}
-                  onClick={() => setActiveImageIndex(idx)}
-                  className={`w-20 h-14 object-cover rounded cursor-pointer border-2 transition ${
-                    activeImageIndex === idx
-                      ? "border-blue-500"
-                      : "border-transparent hover:border-gray-300"
-                  }`}
-                />
-              ))
+              <div className="thumbnails-row overflow-x-auto scrollbar-none">
+                <div className="flex gap-3 px-2">
+                  {images.map((img, idx) => (
+                    <img
+                      key={idx}
+                      src={img.url}
+                      alt={img.label || `thumb-${idx}`}
+                      onClick={() => setActiveImageIndex(idx)}
+                      className={`min-w-[25%] flex-shrink-0 h-14 object-cover rounded cursor-pointer border-2 transition ${
+                        activeImageIndex === idx
+                          ? "border-blue-500"
+                          : "border-transparent hover:border-gray-300"
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
             ) : (
               <div className="text-sm text-gray-400">No thumbnails</div>
             )}
           </div>
+
+          {/* hide native scrollbar for supported browsers */}
+          <style>{`
+            .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+            .scrollbar-none::-webkit-scrollbar { display: none; }
+          `}</style>
         </div>
       </div>
     </div>

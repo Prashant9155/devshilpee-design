@@ -3,6 +3,8 @@ import HeroSection from "./HeroSection";
 import Navbar from "./navbar/Navbar";
 import ContactUsSection from "./hero/ContactUsSection";
 import Footer from "./footer/Footer";
+import VisionSection from "./hero/VisionSection";
+import VisitUs from "./hero/VisitUs";
 
 const ContactPage = () => {
   const title = ["Contact Us"];
@@ -14,14 +16,18 @@ const ContactPage = () => {
   ];
   return (
     <>
-    <Navbar />
-      <HeroSection
-        titleLines={title}
-        subtitle={subtitle}
-        ctas={ctas}
-        bgImage="/assets/home/bg.png"
+      <Navbar
+        /* Dark logos for light page background */
+        logoMobile="/blackMblLogo.png"
+        logoDesktop="/blackDsktopLogo.png"
+        menuColor="#000000"
+        menuColorMbl="#ffffff"
+        contactBg="#444444"
+        contactTxt="#ffffff"
+        scrolledBg="bg-[#F3F0EB] backdrop-blur"
       />
       <ContactUsSection />
+      <VisitUs />
       <Footer />
     </>
   );

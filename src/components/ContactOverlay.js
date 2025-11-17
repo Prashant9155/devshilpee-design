@@ -1,12 +1,11 @@
 import { useEffect, useState, useCallback } from "react";
 import { createPortal } from "react-dom";
-import ContactUsSection from "./hero/ContactUsSection";
+import ContactForm from "./ContactForm";
 
-const SESSION_FLAG = "contactOverlayDismissed";
+const SESSION_OVERLAY_SHOWN = "contactOverlayShown";
 
 export default function ContactOverlay({
   delayMs = 2500,
-  oncePerSession = true,
 }) {
   const [open, setOpen] = useState(false);
 
@@ -20,18 +19,23 @@ export default function ContactOverlay({
     };
   }, [open]);
 
-  // Auto open after delay (unless dismissed this session)
+  // Auto open after delay only once per session (on page refresh or first visit)
   useEffect(() => {
-    if (oncePerSession && sessionStorage.getItem(SESSION_FLAG) === "1") return;
-    const t = setTimeout(() => setOpen(true), delayMs);
+    // Check if overlay was already shown this session
+    if (sessionStorage.getItem(SESSION_OVERLAY_SHOWN) === "true") return;
+
+    const t = setTimeout(() => {
+      setOpen(true);
+      // Mark that overlay has been shown this session
+      sessionStorage.setItem(SESSION_OVERLAY_SHOWN, "true");
+    }, delayMs);
     return () => clearTimeout(t);
-  }, [delayMs, oncePerSession]);
+  }, [delayMs]);
 
   // Close handlers
   const close = useCallback(() => {
-    if (oncePerSession) sessionStorage.setItem(SESSION_FLAG, "1");
     setOpen(false);
-  }, [oncePerSession]);
+  }, []);
 
   // Close on ESC
   useEffect(() => {
@@ -45,28 +49,47 @@ export default function ContactOverlay({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[9998] flex items-center justify-center bg-black/60"
-      onClick={close} // click on backdrop closes
+      className="fixed inset-0 z-[9998] flex items-center justify-center bg-black/60 overflow-hidden"
+      onClick={close}
       aria-modal="true"
       role="dialog"
     >
       <div
-        className="relative w-[92%] max-w-5xl max-h-[92vh] overflow-y-auto rounded-2xl bg-white shadow-2xl"
-        onClick={(e) => e.stopPropagation()} // prevent backdrop close when clicking inside
+        className="relative w-[92%] max-w-2xl rounded-2xl bg-white shadow-2xl flex flex-col overflow-hidden"
+        onClick={(e) => e.stopPropagation()}
       >
         {/* Close button */}
         <button
           aria-label="Close"
           onClick={close}
-          className="absolute top-3 right-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/80 text-white hover:bg-black focus:outline-none"
+          className="absolute top-4 right-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/80 text-white hover:bg-black focus:outline-none"
         >
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M18 6 6 18M6 6l12 12" />
           </svg>
         </button>
 
-        {/* Your form section reused as-is */}
-        <ContactUsSection />
+        {/* Scrollable form content */}
+        <div className="overflow-y-auto p-6 sm:p-8 md:p-10">
+          <div className="mb-6">
+            <div className="mb-2 flex items-center gap-2">
+              <span className="h-[2px] w-8 bg-[#C7A57B]" />
+              <p className="text-[11px] font-semibold tracking-[0.15em] text-[#9F8563] uppercase">
+                Contact Us
+              </p>
+            </div>
+
+            <h2 className="text-[#222222] font-medium text-[24px] sm:text-[32px] leading-tight">
+              How can we help you?
+            </h2>
+            <p className="mt-3 max-w-xl text-[13px] sm:text-[14px] leading-6 text-[#737373]">
+              Got a question or need assistance? Our team is here to support you.
+            </p>
+          </div>
+
+          {/* Compact form */}
+          <ContactForm compact={true} />
+        </div>
       </div>
     </div>,
     document.body

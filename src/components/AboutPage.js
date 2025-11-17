@@ -10,6 +10,9 @@ import TestimonialShowcase from "./hero/TestimonialShowcase";
 import ContactUsSection from "./hero/ContactUsSection";
 import Footer from "./footer/Footer";
 import { FooterCTA } from "./footer/FooterCTA";
+import AboutUs from "./about/AboutUs";
+import OurExperties from "./about/OurExperties";
+import About from "./about/About";
 
 export const AboutPage = () => {
   const title = ["About Us"];
@@ -28,20 +31,18 @@ export const AboutPage = () => {
   ];
   return (
     <>
-      <Navbar logo="/logo.png" />
-      <HeroSection
-        titleLines={title}
-        subtitle={subtitle}
-        ctas={ctas}
-        logos={logos}
-        bgImage="/assets/home/bg.png"
+      <Navbar
+        /* Dark logos for light page background */
+        logoMobile="/blackMblLogo.png"
+        logoDesktop="/blackDsktopLogo.png"
+        menuColor="#000000"
+        menuColorMbl="#ffffff"
+        contactBg="#444444"
+        contactTxt="#ffffff"
+        scrolledBg="bg-[#F3F0EB] backdrop-blur"
       />
-      <VisionSection />
-      {/* <ProjectsInMotion />
-          <FeaturedProjects />
-          <ServicesShowcase /> */}
-      <StudioEthosSection />
-      <ProcessSection />
+      <AboutUs />
+      <About />
       {/* <TestimonialShowcase /> */}
       <ContactUsSection />
       <FooterCTA />

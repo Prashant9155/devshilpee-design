@@ -4,11 +4,11 @@
 export const featuredProjects = [
   {
     id: "dexa-corp",
-    title: "Office Room DEXA Corp",
-    meta: "Furniture Selection • South Jakarta",
+    title: "Ambitious Studio with a Successful Concept & Ideas",
+    meta: "Delhi, NCR",
 
     // Listing / hero
-    coverImage: "/assets/home/bg.png",
+    coverImage: "/assets/works/architecture/img1.png",
     brandLine: "DEV SHILPEE ARCHITECTS by Smriti Richa",
     subtitle:
       "At Dev Shilpee, we transform offices with meticulous attention to detail and a touch of elegance.",
@@ -48,67 +48,87 @@ export const featuredProjects = [
       {
         name: "Bedrooms",
         images: [
-          { url: "/assets/gallery/bedroom-1.png", label: "Bedroom-1" },
-          { url: "/assets/gallery/bedroom-1.png", label: "Bedroom-2" },
-          { url: "/assets/gallery/bedroom-1.png", label: "Bedroom-3" },
+          { url: "/assets/works/bedrooms/img1.png", label: "Bedroom-1" },
+          { url: "/assets/works/bedrooms/img2.png", label: "Bedroom-2" },
+          { url: "/assets/works/bedrooms/img3.png", label: "Bedroom-3" },
+          { url: "/assets/works/bedrooms/img4.png", label: "Bedroom-1" },
+          { url: "/assets/works/bedrooms/img5.png", label: "Bedroom-2" },
+          { url: "/assets/works/bedrooms/img6.png", label: "Bedroom-3" },
+          { url: "/assets/works/bedrooms/img7.png", label: "Bedroom-1" },
+          { url: "/assets/works/bedrooms/img8.png", label: "Bedroom-2" },
+          { url: "/assets/works/bedrooms/img9.png", label: "Bedroom-3" },
         ],
       },
       {
-        name: "Living Room",
+        name: "Lobby Room",
         images: [
-          { url: "/assets/gallery/bedroom-1.png", label: "Living-1" },
-          { url: "/assets/gallery/bedroom-1.png", label: "Living-2" },
+          { url: "/assets/works/lobby/img1.png", label: "Lobby-1" },
+          { url: "/assets/works/lobby/img2.png", label: "Lobby-2" },
+          { url: "/assets/works/lobby/img3.png", label: "Lobby-3" },
+          { url: "/assets/works/lobby/img4.png", label: "Lobby-4" },
+          { url: "/assets/works/lobby/img5.png", label: "Lobby-5" },
+          { url: "/assets/works/lobby/img6.png", label: "Lobby-6" },
+          { url: "/assets/works/lobby/img7.png", label: "Lobby-7" },
+          { url: "/assets/works/lobby/img8.png", label: "Lobby-8" },
+          { url: "/assets/works/lobby/img9.png", label: "Lobby-9" },
         ],
       },
       {
         name: "Dining Area",
-        images: [
-          { url: "/assets/gallery/bedroom-1.png", label: "Dining-1" },
-          { url: "/assets/gallery/bedroom-1.png", label: "Dining-2" },
+          images: [
+          { url: "/assets/works/kitchen/img1.png", label: "Lobby-1" },
+          { url: "/assets/works/kitchen/img2.png", label: "Lobby-2" },
+          { url: "/assets/works/kitchen/img3.png", label: "Lobby-3" },
+          { url: "/assets/works/kitchen/img4.png", label: "Lobby-4" },
+          { url: "/assets/works/kitchen/img5.png", label: "Lobby-5" },
+          { url: "/assets/works/kitchen/img6.png", label: "Lobby-6" },
+          { url: "/assets/works/kitchen/img7.png", label: "Lobby-7" },
+          { url: "/assets/works/kitchen/img8.png", label: "Lobby-8" },
+          { url: "/assets/works/kitchen/img9.png", label: "Lobby-9" },
         ],
       },
       {
         name: "Outdoor",
         images: [
-          { url: "/assets/gallery/bedroom-1.png", label: "Patio View" },
-          { url: "/assets/gallery/bedroom-1.png", label: "Deck Corner" },
+          { url: "/assets/works/bedrooms/img1.png", label: "Patio View" },
+          { url: "/assets/works/bedrooms/img1.png", label: "Deck Corner" },
         ],
       },
       {
         name: "Pool & Jacuzzi",
         images: [
-          { url: "/assets/gallery/bedroom-1.png", label: "Pool Edge" },
-          { url: "/assets/gallery/bedroom-1.png", label: "Jacuzzi Zone" },
+          { url: "/assets/works/bedrooms/img1.png", label: "Pool Edge" },
+          { url: "/assets/works/bedrooms/img1.png", label: "Jacuzzi Zone" },
         ],
       },
       {
         name: "Washrooms",
         images: [
-          { url: "/assets/gallery/bedroom-1.png", label: "Vanity" },
-          { url: "/assets/gallery/bedroom-1.png", label: "Shower Niche" },
+          { url: "/assets/works/bedrooms/img1.png", label: "Vanity" },
+          { url: "/assets/works/bedrooms/img1.png", label: "Shower Niche" },
         ],
       },
       {
         name: "Gardens",
         images: [
-          { url: "/assets/gallery/bedroom-1.png", label: "Green Walkway" },
-          { url: "/assets/gallery/bedroom-1.png", label: "Courtyard" },
+          { url: "/assets/works/bedrooms/img1.png", label: "Green Walkway" },
+          { url: "/assets/works/bedrooms/img1.png", label: "Courtyard" },
         ],
       },
       {
         name: "Exterior",
         images: [
-          { url: "/assets/gallery/bedroom-1.png", label: "Facade-1" },
-          { url: "/assets/gallery/bedroom-1.png", label: "Facade-2" },
+          { url: "/assets/works/bedrooms/img1.png", label: "Facade-1" },
+          { url: "/assets/works/bedrooms/img1.png", label: "Facade-2" },
         ],
       },
     ],
   },
 
   {
-    id: "omosiroi-kohi",
-    title: "Omosiroi Kohi",
-    meta: "Space Planning • North Jakarta",
+    id: "mrYash3D",
+    title: "Mr. Yash - 3D",
+    meta: "Delhi, NCR",
 
     coverImage: "/assets/home/bg.png",
     brandLine: "DEV SHILPEE ARCHITECTS by Smriti Richa",
@@ -145,14 +165,66 @@ export const featuredProjects = [
     },
 
     gallery: [
-      { name: "Bedrooms", images: [{ url: "/assets/gallery/bedroom-1.png", label: "Guest Loft" }] },
-      { name: "Living Room", images: [{ url: "/assets/gallery/bedroom-1.png", label: "Lounge" }] },
-      { name: "Dining Area", images: [{ url: "/assets/gallery/bedroom-1.png", label: "Community Table" }] },
-      { name: "Outdoor", images: [{ url: "/assets/gallery/bedroom-1.png", label: "Terrace" }] },
-      { name: "Pool & Jacuzzi", images: [{ url: "/assets/gallery/bedroom-1.png", label: "Water Feature" }] },
-      { name: "Washrooms", images: [{ url: "/assets/gallery/bedroom-1.png", label: "Restroom" }] },
-      { name: "Gardens", images: [{ url: "/assets/gallery/bedroom-1.png", label: "Planters" }] },
-      { name: "Exterior", images: [{ url: "/assets/gallery/bedroom-1.png", label: "Street Front" }] },
+      {
+        name: "Bedrooms",
+        images: [
+          { url: "/assets/works/bedrooms/img1.png", label: "Guest Loft" },
+          { url: "/assets/works/bedrooms/img2.png", label: "Guest Loft" },
+          { url: "/assets/works/bedrooms/img3.png", label: "Guest Loft" },
+          { url: "/assets/works/bedrooms/img4.png", label: "Guest Loft" },
+          { url: "/assets/works/bedrooms/img5.png", label: "Guest Loft" },
+          { url: "/assets/works/bedrooms/img6.png", label: "Guest Loft" },
+          { url: "/assets/works/bedrooms/img7.png", label: "Guest Loft" },
+          { url: "/assets/works/bedrooms/img8.png", label: "Guest Loft" },
+          { url: "/assets/works/bedrooms/img9.png", label: "Guest Loft" },
+        ],
+      },
+      {
+        name: "Lobby Room",
+        images: [
+          { url: "/assets/works/lobby/img1.png", label: "Lounge" },
+          { url: "/assets/works/lobby/img2.png", label: "Lounge" },
+          { url: "/assets/works/lobby/img3.png", label: "Lounge" },
+          { url: "/assets/works/lobby/img4.png", label: "Lounge" },
+          { url: "/assets/works/lobby/img5.png", label: "Lounge" },
+        ],
+        images: [],
+        images: [{ url: "/assets/works/lobby/img3.png", label: "Lounge" }],
+        images: [{ url: "/assets/works/lobby/img4.png", label: "Lounge" }],
+        images: [{ url: "/assets/works/lobby/img5.png", label: "Lounge" }],
+        images: [{ url: "/assets/works/lobby/img6.png", label: "Lounge" }],
+        images: [{ url: "/assets/works/lobby/img7.png", label: "Lounge" }],
+      },
+      {
+        name: "Dining Area",
+        images: [
+          { url: "/assets/gallery/bedroom-1.png", label: "Community Table" },
+        ],
+      },
+      {
+        name: "Outdoor",
+        images: [{ url: "/assets/gallery/bedroom-1.png", label: "Terrace" }],
+      },
+      {
+        name: "Pool & Jacuzzi",
+        images: [
+          { url: "/assets/gallery/bedroom-1.png", label: "Water Feature" },
+        ],
+      },
+      {
+        name: "Washrooms",
+        images: [{ url: "/assets/gallery/bedroom-1.png", label: "Restroom" }],
+      },
+      {
+        name: "Gardens",
+        images: [{ url: "/assets/gallery/bedroom-1.png", label: "Planters" }],
+      },
+      {
+        name: "Exterior",
+        images: [
+          { url: "/assets/gallery/bedroom-1.png", label: "Street Front" },
+        ],
+      },
     ],
   },
 
@@ -171,7 +243,7 @@ export const featuredProjects = [
     ],
 
     overview: {
-      title: "Elegance crafted for everyday living",
+      title: "Elegance crafted for everyday Lobby",
       description:
         "Textural balance and subtle luxury define the spaces — inviting, enduring, and uniquely personal.",
       imageSrc: "/assets/featureProjects/Section.png",
@@ -196,14 +268,42 @@ export const featuredProjects = [
     },
 
     gallery: [
-      { name: "Bedrooms", images: [{ url: "/assets/gallery/bedroom-1.png", label: "Suite" }] },
-      { name: "Living Room", images: [{ url: "/assets/gallery/bedroom-1.png", label: "Family Lounge" }] },
-      { name: "Dining Area", images: [{ url: "/assets/gallery/bedroom-1.png", label: "Formal Dining" }] },
-      { name: "Outdoor", images: [{ url: "/assets/gallery/bedroom-1.png", label: "Patio" }] },
-      { name: "Pool & Jacuzzi", images: [{ url: "/assets/gallery/bedroom-1.png", label: "Lap Pool" }] },
-      { name: "Washrooms", images: [{ url: "/assets/gallery/bedroom-1.png", label: "Ensuite" }] },
-      { name: "Gardens", images: [{ url: "/assets/gallery/bedroom-1.png", label: "Backyard" }] },
-      { name: "Exterior", images: [{ url: "/assets/gallery/bedroom-1.png", label: "Elevation" }] },
+      {
+        name: "Bedrooms",
+        images: [{ url: "/assets/gallery/bedroom-1.png", label: "Suite" }],
+      },
+      {
+        name: "Lobby Room",
+        images: [
+          { url: "/assets/gallery/bedroom-1.png", label: "Family Lounge" },
+        ],
+      },
+      {
+        name: "Dining Area",
+        images: [
+          { url: "/assets/gallery/bedroom-1.png", label: "Formal Dining" },
+        ],
+      },
+      {
+        name: "Outdoor",
+        images: [{ url: "/assets/gallery/bedroom-1.png", label: "Patio" }],
+      },
+      {
+        name: "Pool & Jacuzzi",
+        images: [{ url: "/assets/gallery/bedroom-1.png", label: "Lap Pool" }],
+      },
+      {
+        name: "Washrooms",
+        images: [{ url: "/assets/gallery/bedroom-1.png", label: "Ensuite" }],
+      },
+      {
+        name: "Gardens",
+        images: [{ url: "/assets/gallery/bedroom-1.png", label: "Backyard" }],
+      },
+      {
+        name: "Exterior",
+        images: [{ url: "/assets/gallery/bedroom-1.png", label: "Elevation" }],
+      },
     ],
   },
 
@@ -247,14 +347,50 @@ export const featuredProjects = [
     },
 
     gallery: [
-      { name: "Bedrooms", images: [{ url: "/assets/gallery/bedroom-1.png", label: "Guest Suite" }] },
-      { name: "Living Room", images: [{ url: "/assets/gallery/bedroom-1.png", label: "Atrium Seating" }] },
-      { name: "Dining Area", images: [{ url: "/assets/gallery/bedroom-1.png", label: "Snack Bar" }] },
-      { name: "Outdoor", images: [{ url: "/assets/gallery/bedroom-1.png", label: "Lobby Step-out" }] },
-      { name: "Pool & Jacuzzi", images: [{ url: "/assets/gallery/bedroom-1.png", label: "Spa Bay" }] },
-      { name: "Washrooms", images: [{ url: "/assets/gallery/bedroom-1.png", label: "Powder Room" }] },
-      { name: "Gardens", images: [{ url: "/assets/gallery/bedroom-1.png", label: "Planter Court" }] },
-      { name: "Exterior", images: [{ url: "/assets/gallery/bedroom-1.png", label: "Front Facade" }] },
+      {
+        name: "Bedrooms",
+        images: [
+          { url: "/assets/gallery/bedroom-1.png", label: "Guest Suite" },
+        ],
+      },
+      {
+        name: "Lobby Room",
+        images: [
+          { url: "/assets/gallery/bedroom-1.png", label: "Atrium Seating" },
+        ],
+      },
+      {
+        name: "Dining Area",
+        images: [{ url: "/assets/gallery/bedroom-1.png", label: "Snack Bar" }],
+      },
+      {
+        name: "Outdoor",
+        images: [
+          { url: "/assets/gallery/bedroom-1.png", label: "Lobby Step-out" },
+        ],
+      },
+      {
+        name: "Pool & Jacuzzi",
+        images: [{ url: "/assets/gallery/bedroom-1.png", label: "Spa Bay" }],
+      },
+      {
+        name: "Washrooms",
+        images: [
+          { url: "/assets/gallery/bedroom-1.png", label: "Powder Room" },
+        ],
+      },
+      {
+        name: "Gardens",
+        images: [
+          { url: "/assets/gallery/bedroom-1.png", label: "Planter Court" },
+        ],
+      },
+      {
+        name: "Exterior",
+        images: [
+          { url: "/assets/gallery/bedroom-1.png", label: "Front Facade" },
+        ],
+      },
     ],
   },
 
@@ -298,14 +434,46 @@ export const featuredProjects = [
     },
 
     gallery: [
-      { name: "Bedrooms", images: [{ url: "/assets/gallery/bedroom-1.png", label: "Guest Room" }] },
-      { name: "Living Room", images: [{ url: "/assets/gallery/bedroom-1.png", label: "Sofa Nook" }] },
-      { name: "Dining Area", images: [{ url: "/assets/gallery/bedroom-1.png", label: "Breakfast Bench" }] },
-      { name: "Outdoor", images: [{ url: "/assets/gallery/bedroom-1.png", label: "Utility Balcony" }] },
-      { name: "Pool & Jacuzzi", images: [{ url: "/assets/gallery/bedroom-1.png", label: "Soak Tub" }] },
-      { name: "Washrooms", images: [{ url: "/assets/gallery/bedroom-1.png", label: "Common Bath" }] },
-      { name: "Gardens", images: [{ url: "/assets/gallery/bedroom-1.png", label: "Pocket Planters" }] },
-      { name: "Exterior", images: [{ url: "/assets/gallery/bedroom-1.png", label: "Block Face" }] },
+      {
+        name: "Bedrooms",
+        images: [{ url: "/assets/gallery/bedroom-1.png", label: "Guest Room" }],
+      },
+      {
+        name: "Lobby Room",
+        images: [{ url: "/assets/gallery/bedroom-1.png", label: "Sofa Nook" }],
+      },
+      {
+        name: "Dining Area",
+        images: [
+          { url: "/assets/gallery/bedroom-1.png", label: "Breakfast Bench" },
+        ],
+      },
+      {
+        name: "Outdoor",
+        images: [
+          { url: "/assets/gallery/bedroom-1.png", label: "Utility Balcony" },
+        ],
+      },
+      {
+        name: "Pool & Jacuzzi",
+        images: [{ url: "/assets/gallery/bedroom-1.png", label: "Soak Tub" }],
+      },
+      {
+        name: "Washrooms",
+        images: [
+          { url: "/assets/gallery/bedroom-1.png", label: "Common Bath" },
+        ],
+      },
+      {
+        name: "Gardens",
+        images: [
+          { url: "/assets/gallery/bedroom-1.png", label: "Pocket Planters" },
+        ],
+      },
+      {
+        name: "Exterior",
+        images: [{ url: "/assets/gallery/bedroom-1.png", label: "Block Face" }],
+      },
     ],
   },
 ];

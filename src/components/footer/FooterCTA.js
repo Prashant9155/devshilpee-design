@@ -16,7 +16,7 @@ export function FooterCTA({
     <div className="px-1 sm:px-6 md:px-10 py-10 md:py-14 bg-[#F3F0EB]">
       {/* Desktop / Tablet */}
       <div className="hidden mx-auto max-w-7xl md:flex items-center justify-center gap-0 py-6 md:py-12">
-        <div className="rounded-full bg-[#0F0F12] text-white px-12 lg:px-48 py-6 text-[28px] lg:text-[48px] leading-none font-light">
+        <div  onClick={handleClick} className=" cursor-pointer rounded-full bg-[#0F0F12] text-white px-12 lg:px-48 py-6 text-[28px] lg:text-[48px] leading-none font-light">
           {desktopText}
         </div>
         <button

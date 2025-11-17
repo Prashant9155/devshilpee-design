@@ -1,44 +1,36 @@
-import Footer from "./footer/Footer";
-import HeroSection from "./HeroSection";
-import { ArticleDetail } from "./journal/ArticleDetail";
+import React, { useMemo } from "react";
+import Navbar from "./navbar/Navbar";
+import { JOURNAL } from "./journal/JOURNAL";
 import { LatestArticle } from "./journal/LatestArticle";
 import { OurJournalGrid } from "./journal/OurJournalGrid";
-import Navbar from "./navbar/Navbar";
-// src/components/journal/JournalPage.jsx
-import { useMemo, useState } from "react";
-import { JOURNAL } from "./journal/JOURNAL";
 import ContactUsSection from "./hero/ContactUsSection";
 import { FooterCTA } from "./footer/FooterCTA";
-
+import Footer from "./footer/Footer";
 
 const JournalPage = () => {
-  const title = ["Journal"];
-  const subtitle =
-    "At Dev Shilpee, we transform spaces with meticulous attention to detail and a touch of elegance Our expert designers create bespoke interiors that perfectly reflect your style and needs.";
-  const ctas = [
-    { label: "Explore Work", href: "#works", variant: "solid" },
-    { label: "About Smriti Richa", href: "#about", variant: "outline" },
-  ];
-
-    const [active, setActive] = useState(null);
   const latest = useMemo(() => JOURNAL[0], []);
   const rest = useMemo(() => JOURNAL.slice(1), []);
 
-  if (active) {
-    return <ArticleDetail article={active} onBack={() => setActive(null)} />;
-  }
   return (
     <>
-      <Navbar />
-
-      <HeroSection
-        titleLines={title}
-        subtitle={subtitle}
-        ctas={ctas}
-        bgImage="/assets/home/bg.png"
-      />
-      <LatestArticle article={latest} onReadMore={setActive} />
-      <OurJournalGrid articles={rest} onOpen={setActive} />
+      <Navbar logo="/logo.png" borderClr="#fff" />
+      <LatestArticle article={latest} />
+      
+      {/* Our Journal Title & Subtitle */}
+      <div className="w-full bg-[#F6F1E9] pt-20">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 pb-8">
+          <div className="text-center">
+            <h2 className="text-2xl md:text-[32px] font-semibold text-[#2B2B2B]">
+              Our Journal
+            </h2>
+            <p className="mt-2 text-sm text-[#6A6A6A] max-w-2xl mx-auto">
+              Catch up with our latest news and stay in the loop on recent updates!
+            </p>
+          </div>
+        </div>
+      </div>
+      
+      <OurJournalGrid articles={rest} />
       <ContactUsSection />
       <FooterCTA />
       <Footer />

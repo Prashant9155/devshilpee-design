@@ -27,16 +27,14 @@ export default function VisionSection() {
               The Designer’s Vision
             </h2>
 
-            <p className="mt-1 md:mt-6 md:max-w-xl text-[10px] md:text-lg leading-5 md:leading-7 text-[#4B4B4B] text-start">
-              Architecture is not about walls, but the silence between them. I
-              design spaces that evoke calm, light, and timeless connection.”
+            <p className="mt-1 md:mt-6 md:max-w-xl text-[10px] md:text-sm leading-5 md:leading-7 text-[#4B4B4B] text-start">
+              “Architecture is not about walls, but the silence between them.”
+              <br /> At <strong>Dev Shilpee</strong>, design is more than
+              structure — it’s emotion shaped into space. <br />— Smirti Richa,
+              Principal Architect
             </p>
 
-            <p className="mt-6 text-base text-[#2F2F2F]">
-              — Smriti Richa, Principal Architect
-            </p>
-
-            <div className="hidden md:visible mt-8">
+            <div className="hidden md:block mt-8">
               <button className="inline-flex items-center gap-2 rounded-full bg-[#1E1E1E] px-6 py-3 text-white shadow-md transition hover:shadow-lg">
                 Read Her Philosophy <span aria-hidden>→</span>
               </button>
@@ -45,17 +43,7 @@ export default function VisionSection() {
             {/* Marquee logos */}
             <div className="hidden md:block mt-16 w-screen -ml-6 md:w-full md:ml-0 overflow-hidden">
               <Marquee gradient={false} speed={40} pauseOnHover className="z-0">
-                <LogoImg src="/assets/home/logo5.png" alt="Logo 1" />
-                <Spacer />
-                <LogoImg src="/assets/home/logo6.png" alt="Logo 2" />
-                <Spacer />
-                <LogoImg src="/assets/home/logo7.png" alt="Logo 3" />
-                <Spacer />
-                <LogoImg src="/assets/home/logo8.png" alt="Logo 4" />
-                <Spacer />
-                <LogoImg src="/assets/home/logo5.png" alt="Logo 5" />
-                <Spacer />
-                <LogoImg src="/assets/home/logo6.png" alt="Logo 6" />
+                <LogoImg src="/assets/home/newsLogos.png" alt="Logo 1" />
               </Marquee>
             </div>
           </div>
@@ -83,13 +71,13 @@ export default function VisionSection() {
               />
 
               {/* Bottom-right stats card overlay */}
-              <div className="pointer-events-none absolute right-1 bottom-4 md:right-4">
+              <div className="font-raleway pointer-events-none absolute right-1 bottom-4 md:right-4">
                 <div className="flex items-stretch rounded-xl bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80 shadow-[0_12px_30px_rgba(0,0,0,0.12)] ring-1 ring-black/5">
-                  <StatItem number="10" label="Years" />
+                  <StatItem number="05+" label="Years" />
                   <Divider />
-                  <StatItem number="200+" label="Projects" />
+                  <StatItem number="75+" label="Projects" />
                   <Divider />
-                  <StatItem number="75" label="Partners" />
+                  <StatItem number="25+" label="Partners" />
                 </div>
               </div>
             </div>
@@ -99,19 +87,9 @@ export default function VisionSection() {
                 Read Her Philosophy<span aria-hidden>→</span>
               </button>
             </div>
-               <div className="block md:hidden mt-16 w-screen -ml-6 md:w-full md:ml-0 overflow-hidden">
+            <div className="block md:hidden mt-16 w-screen -ml-6 md:w-full md:ml-0 overflow-hidden">
               <Marquee gradient={false} speed={40} pauseOnHover className="z-0">
-                <LogoImg src="/assets/home/logo5.png" alt="Logo 1" />
-                <Spacer />
-                <LogoImg src="/assets/home/logo6.png" alt="Logo 2" />
-                <Spacer />
-                <LogoImg src="/assets/home/logo7.png" alt="Logo 3" />
-                <Spacer />
-                <LogoImg src="/assets/home/logo8.png" alt="Logo 4" />
-                <Spacer />
-                <LogoImg src="/assets/home/logo5.png" alt="Logo 5" />
-                <Spacer />
-                <LogoImg src="/assets/home/logo6.png" alt="Logo 6" />
+                <LogoImg src="/assets/home/newsLogos.png" alt="Logo 1" />
               </Marquee>
             </div>
           </div>

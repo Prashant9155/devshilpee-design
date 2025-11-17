@@ -1,7 +1,7 @@
 import React, { useRef, useState, useEffect } from "react";
 import { featuredProjects } from "../featuredProjects";
 
-export default function FeaturedProjects({ basePath = "project", onNavigate }) {
+export default function FeaturedProjects({ basePath = "services", onNavigate }) {
   const items = featuredProjects; // <- single source of truth
   const scrollerRef = useRef(null);
   const [index, setIndex] = useState(0);
@@ -33,7 +33,7 @@ export default function FeaturedProjects({ basePath = "project", onNavigate }) {
   const paddedTotal = items.length.toString().padStart(2, "0");
 
   return (
-    <section className="relative w-full bg-[#18181B] text-white overflow-hidden">
+    <section id="services" className="relative w-full bg-[#18181B] text-white overflow-hidden">
       {/* Background Union Circles */}
       <div className="hidden md:block absolute inset-0 z-0 pointer-events-none">
         <img
@@ -97,10 +97,10 @@ export default function FeaturedProjects({ basePath = "project", onNavigate }) {
                       />
                     </div>
                     <div className="px-[2px] sm:px-2 pt-4 pb-6">
-                      <h3 className="text-[10px] sm:text-[22px] md:text-[26px] font-medium leading-snug">
+                      <h3 className="text-[10px] md:text-base font-medium leading-snug">
                         {it.title}
                       </h3>
-                      <p className="mt-2 text-[8px] sm:text-[14px] text-white/65">
+                      <p className="mt-2 text-[8px] sm:text-xs text-white/65">
                         {it.meta}
                       </p>
                     </div>

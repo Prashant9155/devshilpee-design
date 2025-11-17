@@ -1,14 +1,15 @@
-import React, { useState } from "react";
+import React, { useRef, useState, useEffect } from "react";
 
 /**
  * TestimonialShowcase
  * - TailwindCSS required
- * - Replace image paths with your assets
+ * - Left gallery now supports finger/trackpad horizontal scroll with snap
+ * - Dots stay in sync with scroll; tapping a dot scrolls to that image
  */
 export default function TestimonialShowcase() {
   // Left gallery images (independent from testimonials)
   const gallery = [
-    { src: "/assets/services/architecture.png", attribution: "Michael Smith attribute" },
+    { src: "/assets/review/architecture.png", attribution: "Michael Smith attribute" },
     { src: "/assets/services/furniture.png", attribution: "Laura K. attribute" },
     { src: "/assets/services/interior.png", attribution: "Yash S. attribute" },
     { src: "/assets/services/interior.png", attribution: "Aditi P. attribute" },
@@ -21,33 +22,75 @@ export default function TestimonialShowcase() {
         "Working with Interor was an absolute pleasure. Their attention to detail and creativity transformed our home into a stunning and functional space. We couldn't be happier with the results!",
       name: "Michael Smith",
       role: "Cafe Manager",
-      avatar: "/assets/review/people/michael.png",
+      avatar: "/assets/review/team.png",
     },
     {
       quote:
         "From concept to execution, everything felt effortless. The team listened and delivered a space that genuinely reflects our taste.",
       name: "Laura Kim",
       role: "Product Designer",
-      avatar: "/assets/review/people/laura.png",
+      avatar: "/assets/review/team.png",
     },
     {
       quote:
         "Super professional. The mood boards, materials, and final finish were beyond expectations. Highly recommended.",
       name: "Yash Sharma",
       role: "Entrepreneur",
-      avatar: "/assets/review/people/yash.png",
+      avatar: "/assets/review/team.png",
     },
     {
       quote:
         "Elegant, warm, and practical—exactly what we wanted. Communication was clear at every step.",
       name: "Aditi Patel",
       role: "Architect",
-      avatar: "/assets/review/people/aditi.png",
+      avatar: "/assets/review/team.png",
     },
   ];
 
   const [imgIndex, setImgIndex] = useState(0);
   const [tIndex, setTIndex] = useState(0);
+
+  // horizontal rail for left gallery
+  const imgRailRef = useRef(null);
+
+  // sync imgIndex with finger/trackpad scroll
+  useEffect(() => {
+    const el = imgRailRef.current;
+    if (!el) return;
+
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const first = el.firstElementChild;
+        if (!first) return;
+
+        const styles = getComputedStyle(el);
+        const gap = parseFloat(styles.columnGap || styles.gap || "0") || 0;
+        const slideWidth = first.getBoundingClientRect().width + gap;
+        if (!slideWidth) return;
+
+        const idx = Math.round(el.scrollLeft / slideWidth);
+        setImgIndex(Math.max(0, Math.min(idx, gallery.length - 1)));
+      });
+    };
+
+    el.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => {
+      el.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, [gallery.length]);
+
+  const goToImage = (i) => {
+    const el = imgRailRef.current;
+    if (!el) return;
+    const target = el.children[i];
+    if (!target) return;
+    target.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
+    setImgIndex(i);
+  };
 
   const next = () => setTIndex((i) => (i + 1) % testimonials.length);
   const prev = () =>
@@ -69,38 +112,57 @@ export default function TestimonialShowcase() {
 
       <div className="relative z-10 mx-auto max-w-7xl px-6 md:px-10 py-14 md:py-20">
         <div className="flex md:flex-row flex-col items-center gap-10 lg:gap-16">
-          {/* LEFT: image card with dots */}
+          {/* LEFT: swipeable image rail with dots */}
           <div className="relative w-full md:w-1/2">
             <div className="rounded-[22px] overflow-hidden bg-white ring-1 ring-black/5 shadow-[0_30px_70px_rgba(0,0,0,0.18)]">
-              <div className="relative">
-                <img
-                  src={gallery[imgIndex].src}
-                  alt={gallery[imgIndex].attribution}
-                  className="w-full h-[320px] md:h-[520px] object-cover"
-                />
-                {/* attribution */}
-                <span className="absolute top-3 left-3 text-[13px] text-black/70">
-                  {gallery[imgIndex].attribution}
-                </span>
+              {/* Horizontal rail */}
+              <div
+                ref={imgRailRef}
+                aria-label="Gallery scroller"
+                className={[
+                  "flex overflow-x-auto scroll-smooth snap-x snap-mandatory",
+                  "gap-3 md:gap-4",
+                  "[touch-action:pan-x pan-y]",
+                  "[overscroll-behavior-x:contain]",
+                ].join(" ")}
+                style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+              >
+                <style>{`
+                  [aria-label="Gallery scroller"]::-webkit-scrollbar { display: none; }
+                `}</style>
 
-                {/* dots */}
-                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2">
-                  {gallery.map((_, i) => (
-                    <button
-                      key={i}
-                      onClick={() => setImgIndex(i)}
-                      aria-label={`Go to image ${i + 1}`}
-                      className={`h-2.5 w-2.5 rounded-full transition ${
-                        i === imgIndex ? "bg-white" : "bg-white/50"
-                      }`}
+                {gallery.map((g, i) => (
+                  <div
+                    key={i}
+                    className="snap-start flex-none w-full"
+                    style={{ width: "100%" }} // ensures each slide equals card width
+                  >
+                    <img
+                      src={g.src}
+                      alt={g.attribution}
+                      className="w-full h-[320px] md:h-[520px] object-cover"
                     />
-                  ))}
-                </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* dots */}
+              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2">
+                {gallery.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => goToImage(i)}
+                    aria-label={`Go to image ${i + 1}`}
+                    className={`h-2.5 w-2.5 rounded-full transition ${
+                      i === imgIndex ? "bg-white" : "bg-white/50"
+                    }`}
+                  />
+                ))}
               </div>
             </div>
           </div>
 
-          {/* RIGHT: heading (constant) + testimonial content (slides via buttons) */}
+          {/* RIGHT: heading + testimonial slides via buttons */}
           <div className="md:w-1/2 w-full flex flex-col h-full">
             {/* eyebrow */}
             <div className="mb-4 flex items-center gap-3">
@@ -110,7 +172,7 @@ export default function TestimonialShowcase() {
               </p>
             </div>
 
-            {/* main heading (constant) */}
+            {/* main heading */}
             <h2 className="text-[28px] text-start leading-tight sm:text-[36px] md:text-[40px] font-medium text-[#1F1F1F]">
               WHAT PEOPLE SAY ABOUT US
             </h2>
@@ -131,9 +193,7 @@ export default function TestimonialShowcase() {
                 <div className="text-[15px] font-medium text-[#1F1F1F]">
                   {testimonials[tIndex].name}
                 </div>
-                <div className="text-sm text-black/60">
-                  {testimonials[tIndex].role}
-                </div>
+                <div className="text-sm text-black/60">{testimonials[tIndex].role}</div>
               </div>
             </div>
 
